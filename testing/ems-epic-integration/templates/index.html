@@ -1,0 +1,167 @@
+{% extends "layout.html" %}
+{% block title %}New Run Sheet{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <h2 class="mb-4">New EMS Run Sheet</h2>
+
+    <form method="post" action="/search">
+
+      <!-- Patient / Search -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="section-heading">Patient Information</p>
+          <p class="text-muted small mb-3">Used to look up the patient in Epic</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">First Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="first_name" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Last Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="last_name" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" name="birth_date" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incident Info -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="section-heading">Incident Information</p>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label">Run / Call Number <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="run_number" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Date</label>
+              <input type="date" class="form-control" name="incident_date">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Time</label>
+              <input type="time" class="form-control" name="incident_time">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Unit / Medic #</label>
+              <input type="text" class="form-control" name="unit" placeholder="e.g. Medic 42">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Chief Complaint</label>
+              <input type="text" class="form-control" name="chief_complaint" placeholder="e.g. Chest pain with radiation to left arm">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Crew</label>
+              <input type="text" class="form-control" name="crew" placeholder="e.g. J. Smith (P), T. Jones (EMT)">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vitals -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="section-heading">Initial Vital Signs</p>
+          <div class="vitals-grid">
+            <div>
+              <label class="form-label">HR (bpm)</label>
+              <input type="number" class="form-control" name="hr" min="0" max="300">
+            </div>
+            <div>
+              <label class="form-label">BP Systolic</label>
+              <input type="number" class="form-control" name="bp_systolic" min="0" max="300">
+            </div>
+            <div>
+              <label class="form-label">BP Diastolic</label>
+              <input type="number" class="form-control" name="bp_diastolic" min="0" max="200">
+            </div>
+            <div>
+              <label class="form-label">RR (/min)</label>
+              <input type="number" class="form-control" name="rr" min="0" max="60">
+            </div>
+            <div>
+              <label class="form-label">SpO2 (%)</label>
+              <input type="number" class="form-control" name="spo2" min="0" max="100">
+            </div>
+            <div>
+              <label class="form-label">GCS (total)</label>
+              <input type="number" class="form-control" name="gcs" min="3" max="15">
+            </div>
+            <div>
+              <label class="form-label">Temp (F)</label>
+              <input type="number" step="0.1" class="form-control" name="temp">
+            </div>
+            <div>
+              <label class="form-label">Blood Glucose</label>
+              <input type="number" class="form-control" name="glucose" placeholder="mg/dL">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interventions -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="section-heading">Interventions</p>
+          <div class="intervention-grid mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="o2_therapy" id="o2">
+              <label class="form-check-label" for="o2">O2 therapy</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="iv_io_access" id="iv">
+              <label class="form-check-label" for="iv">IV / IO access</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="cardiac_monitor" id="cardiac">
+              <label class="form-check-label" for="cardiac">Cardiac monitoring</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="ecg_12lead" id="ecg">
+              <label class="form-check-label" for="ecg">12-lead ECG</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="cpr" id="cpr">
+              <label class="form-check-label" for="cpr">CPR / Resuscitation</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="airway_management" id="airway">
+              <label class="form-check-label" for="airway">Airway management</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="spinal_immobilization" id="spinal">
+              <label class="form-check-label" for="spinal">Spinal immobilization</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="interventions" value="hemorrhage_control" id="hemorrhage">
+              <label class="form-check-label" for="hemorrhage">Hemorrhage control / tourniquet</label>
+            </div>
+          </div>
+
+          <label class="form-label">Medications Administered</label>
+          <input type="text" class="form-control" name="medications" placeholder="e.g. Aspirin 324mg PO, Nitroglycerin 0.4mg SL">
+        </div>
+      </div>
+
+      <!-- Narrative -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="section-heading">Narrative</p>
+          <textarea class="form-control" name="narrative" rows="5"
+            placeholder="Free-text narrative of the call..."></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-danger btn-lg px-5">Search Patient in Epic &rarr;</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}

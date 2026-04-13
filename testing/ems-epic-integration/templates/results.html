@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% block title %}Patient Match{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <h2 class="mb-1">Patient Match</h2>
+    <p class="text-muted mb-4">
+      Searching for <strong>{{ run_data.first_name }} {{ run_data.last_name }}</strong>
+      (DOB: {{ run_data.birth_date }}) in Epic
+    </p>
+
+    {% if patients %}
+      <div class="card mb-4">
+        <div class="card-body">
+          <p class="section-heading">Select the correct patient</p>
+
+          {% for patient in patients %}
+            {% set pid = patient.get('id', '') %}
+            {% set name_entry = patient.get('name', [{}])[0] %}
+            {% set family = name_entry.get('family', '') %}
+            {% set given  = (name_entry.get('given', []) | join(' ')) %}
+            {% set dob    = patient.get('birthDate', '') %}
+            {% set gender = patient.get('gender', '') %}
+            {% set mrn_list = patient.get('identifier', []) %}
+
+            <form method="post" action="/submit">
+              <!-- Pass all run sheet data through as hidden fields -->
+              {% for key, value in run_data.items() %}
+                {% if key != 'interventions' and key != 'interventions_str' %}
+                  <input type="hidden" name="{{ key }}" value="{{ value }}">
+                {% endif %}
+              {% endfor %}
+              <input type="hidden" name="interventions_str" value="{{ run_data.interventions_str }}">
+              <input type="hidden" name="patient_id" value="{{ pid }}">
+
+              <div class="border rounded p-3 mb-2 d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>{{ given }} {{ family }}</strong>
+                  <span class="text-muted ms-2">DOB: {{ dob }}</span>
+                  {% if gender %}<span class="badge bg-secondary ms-2">{{ gender }}</span>{% endif %}
+                  <div class="small text-muted mt-1">Epic Patient ID: {{ pid }}</div>
+                </div>
+                <button type="submit" class="btn btn-danger">
+                  Post Run Sheet to This Chart
+                </button>
+              </div>
+            </form>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning">
+        <strong>No patients found</strong> matching
+        {{ run_data.first_name }} {{ run_data.last_name }} / DOB {{ run_data.birth_date }}
+        in the Epic sandbox.
+        <hr>
+        Try a sandbox test patient such as <strong>Camila Lopez</strong> (DOB 1987-08-18)
+        or <strong>Jason Argonaut</strong> (DOB 1985-08-01).
+      </div>
+    {% endif %}
+
+    <!-- Run sheet preview -->
+    <div class="card">
+      <div class="card-body">
+        <p class="section-heading">Run Sheet Preview</p>
+        <pre class="bg-light p-3 rounded small" style="white-space:pre-wrap;">Run #{{ run_data.run_number }}  —  {{ run_data.incident_date }} {{ run_data.incident_time }}
+Unit: {{ run_data.unit }}  |  Crew: {{ run_data.crew }}
+
+Chief Complaint: {{ run_data.chief_complaint }}
+
+Vitals
+  HR: {{ run_data.hr }} bpm   BP: {{ run_data.bp_systolic }}/{{ run_data.bp_diastolic }}   RR: {{ run_data.rr }}   SpO2: {{ run_data.spo2 }}%   GCS: {{ run_data.gcs }}
+  Temp: {{ run_data.temp }} F   Glucose: {{ run_data.glucose }} mg/dL
+
+Interventions: {{ run_data.interventions_str.replace(',', ', ') or '(none)' }}
+Medications: {{ run_data.medications or '(none)' }}
+
+Narrative:
+{{ run_data.narrative or '(none)' }}</pre>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <a href="/" class="btn btn-outline-secondary">&larr; Back to form</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Run Sheet Posted{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7 text-center">
+
+    <div class="card mt-4">
+      <div class="card-body py-5">
+        <div class="display-1 mb-3">&#10003;</div>
+        <h2 class="mb-2">Run Sheet Posted to Epic</h2>
+        <p class="text-muted mb-4">
+          The EMS run sheet has been written to the patient chart as a DocumentReference.
+        </p>
+
+        <table class="table table-sm text-start mx-auto" style="max-width:420px">
+          <tr>
+            <th class="text-muted fw-normal">Run Number</th>
+            <td>{{ run_data.run_number }}</td>
+          </tr>
+          <tr>
+            <th class="text-muted fw-normal">Patient</th>
+            <td>{{ run_data.first_name }} {{ run_data.last_name }}</td>
+          </tr>
+          <tr>
+            <th class="text-muted fw-normal">Epic Patient ID</th>
+            <td><code>{{ patient_id }}</code></td>
+          </tr>
+          <tr>
+            <th class="text-muted fw-normal">DocumentReference ID</th>
+            <td><code>{{ doc_id }}</code></td>
+          </tr>
+        </table>
+
+        <div class="mt-4">
+          <a href="/" class="btn btn-danger">New Run Sheet</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
