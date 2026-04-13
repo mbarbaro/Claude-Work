@@ -1,0 +1,60 @@
+# Large data files — store locally, do not commit
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.orc
+*.avro
+*.xlsx
+*.xls
+*.ods
+*.json
+*.jsonl
+*.ndjson
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+
+# Allow small JSON config/schema files if explicitly needed
+# (use `git add -f file.json` to force-add when appropriate)
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Logs
+*.log
